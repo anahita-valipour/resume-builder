@@ -1,0 +1,134 @@
+import React from 'react'
+
+function ResumePreview({resume}) {
+  return (
+    <article className="flex flex-col gap-5 text-sm text-gray-800 sm:gap-6">
+      {/* ===== هدر ===== */}
+      <header className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-extrabold text-theme sm:text-4xl">
+       {resume.fullName}
+          </h1>
+          <p className="mt-1 text-lg font-semibold text-gray-900 sm:text-xl">
+     {resume.jobTitle}
+          </p>
+
+         
+          <ul className="mt-3 flex flex-col gap-1.5 text-xs text-gray-700 sm:flex-row sm:flex-wrap sm:divide-x sm:divide-gray-300 sm:text-sm">
+     
+            <li className="flex items-center gap-1.5 sm:px-3 sm:first:ps-0 sm:last:pe-0">
+              <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>     {resume.email}</span>
+            </li>
+         
+            <li className="flex items-center gap-1.5 sm:px-3 sm:first:ps-0 sm:last:pe-0">
+              <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+              </svg>
+              <span>     {resume.phone}</span>
+            </li>
+     
+            <li className="flex items-center gap-1.5 sm:px-3 sm:first:ps-0 sm:last:pe-0">
+              <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>  {resume.location}</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* جای عکس: بعداً <img> می‌شود */}
+        <div className="size-16 shrink-0 rounded-full bg-gray-200 sm:size-24" />
+      </header>
+
+      {/* ===== About me ===== */}
+      <section>
+        <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          About me
+          <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
+        </h2>
+        <p className="mt-2">
+       {resume.aboutMe}
+        </p>
+      </section>
+
+      {/* ===== Experience ===== */}
+      <section>
+        <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          Experience
+          <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
+        </h2>
+
+        <div className="mt-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 className="font-bold text-gray-900">Job title</h3>
+            <span>2024 – Present</span>
+          </div>
+          <p className="text-gray-600">Company name</p>
+          <ul className="mt-1 list-disc space-y-0.5 ps-5">
+            <li className="marker:text-theme">First achievement.</li>
+            <li className="marker:text-theme">Second achievement.</li>
+          </ul>
+        </div>
+
+        <div className="mt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h3 className="font-bold text-gray-900">Previous job title</h3>
+            <span>2022 – 2024</span>
+          </div>
+          <p className="text-gray-600">Previous company</p>
+          <ul className="mt-1 list-disc space-y-0.5 ps-5">
+            <li className="marker:text-theme">Achievement.</li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ===== Projects ===== */}
+      <section>
+        <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          Projects
+          <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
+        </h2>
+        <h3 className="mt-2 font-bold text-gray-900">Project name</h3>
+        <ul className="mt-1 list-disc ps-5">
+          <li className="marker:text-theme">What the project does.</li>
+        </ul>
+      </section>
+
+      {/* ===== Education ===== */}
+      <section>
+        <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          Education
+          <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
+        </h2>
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
+          <h3 className="font-bold text-gray-900">{resume.education}</h3>
+          <span>2018 – 2022</span>
+        </div>
+        <p className="text-gray-600">University</p>
+      </section>
+
+      {/* ===== Skills ===== */}
+      <section>
+        <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          Skills
+          <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">React</li>
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">JavaScript</li>
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">HTML</li>
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">CSS</li>
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">Tailwind CSS</li>
+          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">Git</li>
+        </ul>
+      </section>
+    </article>
+  ); 
+}
+
+export default ResumePreview
