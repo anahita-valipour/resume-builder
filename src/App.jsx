@@ -20,7 +20,8 @@ function App() {
       { title: "Bookstore", description: "A searchable book catalog." },
     ],
     education: "Bachelor’s degree",
-    skills: ["React", "JavaScript", "CSS"],
+    skills: ["React", "JavaScript", "CSS"]
+    ,
   };
   return (
     <>

@@ -119,12 +119,8 @@ function ResumePreview({resume}) {
           <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">React</li>
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">JavaScript</li>
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">HTML</li>
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">CSS</li>
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">Tailwind CSS</li>
-          <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">Git</li>
+
+            {resume.skills.map(skill=>(<li className='rounded-md bg-theme/10 px-3 py-1 text-xs'>{skill}</li>))}
         </ul>
       </section>
     </article>
