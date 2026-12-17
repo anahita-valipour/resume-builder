@@ -1,12 +1,59 @@
 import React from "react";
 
-function ResumePreview({ resume }) {
+function ResumePreview({ resume,selectedTemplate }) {
+
+  let titleStyle=""
+  if(selectedTemplate==="Modern"){
+    titleStyle="text-3xl font-extrabold text-theme sm:text-4xl"
+  }
+    if(selectedTemplate==="Minimal"){
+    titleStyle="text-2xl font-light text-theme sm:text-4xl text-center"
+  }
+    if(selectedTemplate==="Professional"){
+    titleStyle="text-3xl font-serif text-slate-800 sm:text-4xl"
+  }
   return (
+               <>
+
+               <div className="mb-3 flex items-center justify-between">
+              <h2
+                id="preview-title"
+                className="flex items-center gap-2 text-sm font-semibold text-gray-900"
+              >
+                <span
+                  className="size-2.5 rounded-full bg-green-500"
+                  aria-hidden="true"
+                />
+                Live preview {selectedTemplate} 
+              </h2>
+
+              <button
+                type="button"
+                aria-label="Fullscreen"
+                className="cursor-pointer rounded-md p-1.5 text-gray-700 transition hover:bg-white/70"
+              >
+                <svg
+                  className="size-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+              </button>
+            </div>
     <article className="flex flex-col gap-5 text-sm text-gray-800 sm:gap-6">
       {/* ===== هدر ===== */}
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold text-theme sm:text-4xl">
+          <h1 className=  {titleStyle}>
             {resume.fullName}
           </h1>
           <p className="mt-1 text-lg font-semibold text-gray-900 sm:text-xl">
@@ -142,14 +189,15 @@ function ResumePreview({ resume }) {
           <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {resume.skills.map((skill) => (
-            <li className="rounded-md bg-theme/10 px-3 py-1 text-xs">
+          {resume.skills.map((skill,index) => (
+            <li key={index} className="rounded-md bg-theme/10 px-3 py-1 text-xs">
               {skill}
             </li>
           ))}
         </ul>
       </section>
     </article>
+               </>
   );
 }
 
