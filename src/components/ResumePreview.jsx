@@ -5,6 +5,9 @@ function ResumePreview({
   selectedTemplate,
   selectedColor,
   selectedFont,
+  selectedFontSize,
+  selectedSpacing,selectshowProfilePhoto
+  ,showContactDetails,showAboutMe
 }) {
   let titleStyle = "";
 
@@ -55,7 +58,11 @@ function ResumePreview({
       </div>
       <article
         className="flex flex-col gap-5 text-sm text-gray-800 sm:gap-6   "
-        style={{ fontFamily: selectedFont }}
+        style={{
+          fontFamily: selectedFont,
+          fontSize: `${selectedFontSize}px`,
+          lineHeight: Number(selectedSpacing ),
+        }}
       >
         {/* ===== هدر ===== */}
         <header className="flex items-start justify-between gap-4">
@@ -66,8 +73,7 @@ function ResumePreview({
             <p className="mt-1 text-lg font-semibold text-gray-900 sm:text-xl">
               {resume.jobTitle}
             </p>
-
-            <ul className="mt-3 flex flex-col gap-1.5 text-xs text-gray-700 sm:flex-row sm:flex-wrap sm:divide-x sm:divide-gray-300 sm:text-sm">
+{showContactDetails&&(            <ul className="mt-3 flex flex-col gap-1.5 text-xs text-gray-700 sm:flex-row sm:flex-wrap sm:divide-x sm:divide-gray-300 sm:text-sm">
               <li className="flex items-center gap-1.5 sm:px-3 sm:first:ps-0 sm:last:pe-0">
                 <svg
                   className="size-4 shrink-0"
@@ -98,7 +104,7 @@ function ResumePreview({
                 >
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
                 </svg>
-                <span> {resume.phone}</span>
+                <span> {resume.phone} </span>
               </li>
 
               <li className="flex items-center gap-1.5 sm:px-3 sm:first:ps-0 sm:last:pe-0">
@@ -117,25 +123,35 @@ function ResumePreview({
                 </svg>
                 <span> {resume.location}</span>
               </li>
-            </ul>
+            </ul>)}
+
           </div>
 
           {/* جای عکس: بعداً <img> می‌شود */}
-          <div className="size-16 shrink-0 rounded-full bg-gray-200 sm:size-24" />
+{selectshowProfilePhoto && (
+  <div className="size-16 shrink-0 rounded-full bg-gray-200 sm:size-24" />
+)}
         </header>
 
         {/* ===== About me ===== */}
-        <section>
-          <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+        {showAboutMe&&(        <section>
+          <h2
+            className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm"
+            style={{ color: selectedColor }}
+          >
             About me
             <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
           </h2>
-          <p className="mt-2">{resume.aboutMe}</p>
-        </section>
+          <p className="mt-2">{resume.aboutMe} </p>
+        </section>)}
+
 
         {/* ===== Experience ===== */}
         <section>
-          <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          <h2
+            className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm"
+            style={{ color: selectedColor }}
+          >
             Experience
             <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
           </h2>
@@ -166,7 +182,10 @@ function ResumePreview({
 
         {/* ===== Projects ===== */}
         <section>
-          <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          <h2
+            className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm"
+            style={{ color: selectedColor }}
+          >
             Projects
             <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
           </h2>
@@ -178,12 +197,15 @@ function ResumePreview({
 
         {/* ===== Education ===== */}
         <section>
-          <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          <h2
+            className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm"
+            style={{ color: selectedColor }}
+          >
             Education
             <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
           </h2>
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 className="font-bold text-gray-900">{resume.education}</h3>
+            <h3 className="font-bold text-gray-900">{resume.education} </h3>
             <span>2018 – 2022</span>
           </div>
           <p className="text-gray-600">University</p>
@@ -191,7 +213,10 @@ function ResumePreview({
 
         {/* ===== Skills ===== */}
         <section>
-          <h2 className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm">
+          <h2
+            className="flex items-center gap-3 text-xs font-bold tracking-widest text-theme uppercase sm:text-sm"
+            style={{ color: selectedColor }}
+          >
             Skills
             <span className="h-px flex-1 bg-theme/60" aria-hidden="true" />
           </h2>

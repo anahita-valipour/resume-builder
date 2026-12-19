@@ -11,12 +11,17 @@ function App() {
   const [selectedTemplate, setSelectedTemplate] = useState("Modern");
   const [selectedColor, setSelectedColor] = useState("#2563eb");
   const [selectedFont, setSelectedFont] = useState("Arial");
+  const [selectedFontSize, setSelectedFontSize] = useState(14);
+  const [selectedSpacing, setSelectedُSpacing] = useState(1.5);
+const [selectshowProfilePhoto, setShowProfilePhoto] = useState(true);
+const [showContactDetails, setShowContactDetails] = useState(true);
+const [showAboutMe, setShowAboutMe] = useState(true);
   function handleSectTemplate(x) {
     setSelectedTemplate(x);
   }
   function handleSelectedColor(color) {
     setSelectedColor(color);
-    console.log(selectedColor)
+  
   }
   const myResume = {
     fullName: "Anahita valipour",
@@ -30,7 +35,7 @@ function App() {
       { title: "Bookstore", description: "A searchable book catalog." },
     ],
     education: "Bachelor’s degree",
-    skills: ["React", "JavaScript", "CSS"],
+    skills: ["React", "JavaScript", "Html","CSS","Tailwind","Git"],
   };
   return (
     <>
@@ -59,23 +64,126 @@ function App() {
                 setSelectedTemplate={handleSectTemplate}
               />
             </div>
-            <div>
-              <h2>Teme Color</h2>
-              <div className="flex gap-4">
-                <button className="bg-[#2563eb] rounded-full size-10" onClick={()=>handleSelectedColor("#2563eb")}></button>
-                <button className="bg-[#15803b] rounded-full size-10" onClick={()=>handleSelectedColor("#15803b")}></button>
-                <button className="bg-[#801574] rounded-full size-10" onClick={()=>handleSelectedColor("#801574")}></button>
+
+            {/* ===== Theme color ===== */}
+            <div className="mt-6 border-t border-gray-200 pt-4">
+              <h2 className="text-base font-bold text-gray-900">Theme color</h2>
+              <div className="mt-3 flex flex-wrap gap-3 sm:gap-4">
+                <button
+                  type="button"
+                  aria-label="Blue"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2563eb]"
+                  onClick={() => handleSelectedColor("#2563eb")}
+                >
+             
+                </button>
+                <button
+                  type="button"
+                  aria-label="Teal"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#22b8cf]"    onClick={() => handleSelectedColor("#22b8cf")}
+                >
+          
+                </button>
+                <button
+                  type="button"
+                  aria-label="Green"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#15803b]"
+                  onClick={() => handleSelectedColor("#15803b")}
+                >
+      
+                </button>
+                <button
+                  type="button"
+                  aria-label="Purple"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#801574]"
+                  onClick={() => handleSelectedColor("#801574")}
+                >
+                  {selectedColor === "#801574" && <CheckIcon />}
+                </button>
+                <button
+                  type="button"
+                  aria-label="Coral"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4795f]"onClick={() => handleSelectedColor("#f4795f")}
+                >
+                  
+                </button>
+                <button
+                  type="button"
+                  aria-label="Navy"
+                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1e3a8a]" onClick={() => handleSelectedColor("#1e3a8a")}
+                >
+           
+                </button>
               </div>
             </div>
-            <div>
-              <h2>typoghraphy</h2>
-              <span>font</span>
-              <select name="" id="" onChange={(e)=>setSelectedFont(e.target.value)} value={selectedFont} >
-                <option value="Arial">Arial</option>
-                <option value="Georgia">Georgia</option>
-                <option value="Tahoma">Tahoma</option>
-                <option value="Time new roman">Time new roman</option>
-              </select>
+
+            {/* ===== Typography ===== */}
+            <div className="mt-6 border-t border-gray-200 pt-4">
+              <h2 className="text-base font-bold text-gray-900">Typography</h2>
+
+              <div className="mt-3 flex flex-col gap-3 text-sm text-gray-800">
+                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3">
+                  <label htmlFor="font-select">Font</label>
+                  <select
+                    id="font-select"
+                    name=""
+                    onChange={(e) => setSelectedFont(e.target.value)}
+                    value={selectedFont}
+                    className="w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:outline-2 focus:outline-blue-500"
+                  >
+                    <option value="Arial">Arial</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Time new roman">Time new roman</option>
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                  <label htmlFor="font-size">Font size</label>
+                  <input
+                             onChange={(e) => setSelectedFontSize(e.target.value)}
+                    value={selectedFontSize}
+                    id="font-size"
+                    type="range"
+                    min="12"
+                    max="18"
+               
+                    className="w-full cursor-pointer accent-blue-600"
+                  />
+                  <span className="text-end text-gray-700">{selectedFontSize}px</span>
+                </div>
+
+                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                  <label htmlFor="line-spacing">Line spacing</label>
+                  <input
+                                          onChange={(e) => setSelectedُSpacing(e.target.value)}
+                    value={selectedSpacing}
+                    id="line-spacing"
+                    type="range"
+                    min="1"
+                    max="2"
+                    step="0.1"
+                    defaultValue="1.5"
+                    className="w-full cursor-pointer accent-blue-600"
+                  />
+                  <span className="text-end text-gray-700">{selectedSpacing}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* ===== Visible sections ===== */}
+            <div className="mt-6 border-t border-gray-200 pt-4">
+              <h2 className="text-base font-bold text-gray-900">
+                Visible sections
+              </h2>
+              <ul className="mt-2 text-sm text-gray-800">
+                <ToggleRow label="Profile photo"  checked={selectshowProfilePhoto}
+  onChange={(e) => setShowProfilePhoto(e.target.checked)} />
+                <ToggleRow label="Contact details"  checked={showContactDetails}
+  onChange={(e) => setShowContactDetails(e.target.checked)}/>
+                <ToggleRow label="About me"   checked={showAboutMe}
+  onChange={(e) => setShowAboutMe(e.target.checked)}/>
+              </ul>
             </div>
           </section>
           <section aria-labelledby="preview-title">
@@ -84,12 +192,55 @@ function App() {
                 resume={myResume}
                 selectedTemplate={selectedTemplate}
                 selectedColor={selectedColor}
+                  selectedFont={selectedFont}
+                  selectedFontSize={selectedFontSize}
+                  selectedSpacing={selectedSpacing}
+                  selectshowProfilePhoto={selectshowProfilePhoto}
+                  showContactDetails={showContactDetails}
+showAboutMe={showAboutMe}
               />
+              sel
             </div>
           </section>
         </div>
       </main>
     </>
+  );
+}
+
+/* Check icon inside the selected color circle */
+function CheckIcon() {
+  return (
+    <svg
+      className="size-5 text-white"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
+/* One row with a label and a toggle switch (visual only) */
+function ToggleRow({ label,checked, onChange  }) {
+  return (
+    <li className="border-b border-gray-200 last:border-b-0">
+      <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5">
+        <span>{label}</span>
+        <input type="checkbox"  className="peer sr-only"  checked={checked}
+  onChange={onChange}
+  defaultChecked={checked === undefined ? true : undefined} />
+        <span
+          aria-hidden="true"
+          className="relative h-6 w-11 shrink-0 rounded-full bg-gray-300 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500 rtl:peer-checked:after:-translate-x-5"
+        />
+      </label>
+    </li>
   );
 }
 
