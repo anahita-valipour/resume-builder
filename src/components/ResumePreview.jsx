@@ -68,7 +68,7 @@ function ResumePreview({
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className={titleStyle} style={{ color: selectedColor }}>
-              {resume.fullName}
+              {resume.fullName} 
             </h1>
             <p className="mt-1 text-lg font-semibold text-gray-900 sm:text-xl">
               {resume.jobTitle}
