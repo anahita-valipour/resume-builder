@@ -68,6 +68,14 @@ function FormInfo({fullName,jobTitle,phone,email,about,location,handleName,handl
       {/* ===== Clear ===== */}
       <div className="border-t border-gray-200 pt-4">
         <button
+        onClick={()=>{
+          handleName('')
+          handleJob('')
+          handleEmail('')
+          handleLocation('')
+          handlePhone('')
+          handleAbout('')
+        }}
           type="button"
           className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50"
         >
