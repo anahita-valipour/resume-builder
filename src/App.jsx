@@ -6,6 +6,7 @@ import "./App.css";
 import Header from "./components/Header";
 import TemplateCard from "./components/TemplateCard";
 import ResumePreview from "./components/ResumePreview";
+import FormInfo from "./components/FormInfo";
 
 function App() {
   const [selectedTemplate, setSelectedTemplate] = useState("Modern");
@@ -13,29 +14,54 @@ function App() {
   const [selectedFont, setSelectedFont] = useState("Arial");
   const [selectedFontSize, setSelectedFontSize] = useState(14);
   const [selectedSpacing, setSelectedُSpacing] = useState(1.5);
-const [selectshowProfilePhoto, setShowProfilePhoto] = useState(true);
-const [showContactDetails, setShowContactDetails] = useState(true);
-const [showAboutMe, setShowAboutMe] = useState(true);
+  const [selectshowProfilePhoto, setShowProfilePhoto] = useState(true);
+  const [showContactDetails, setShowContactDetails] = useState(true);
+  const [showAboutMe, setShowAboutMe] = useState(true);
+  const [activeTab, setActiveTab] = useState("content");
+  const [fullName, setFullName] = useState("Anahita Valipour");
+  const [jobTitle, setJobTitle] = useState("Frontend Developer");
+  const [Email, SetEmail] = useState("anahita@example.com");
+  const [phone, setPhone] = useState("604 555 0142");
+  const [location, setlocation] = useState("Vancouver, BC");
+  const [about, setAbout] = useState("Vancouver, BC");
+  function handleName(x) {
+    setFullName(x);
+  }
+  function handleJob(x) {
+    setJobTitle(x);
+  }
+
+  function handleEmail(x) {
+    SetEmail(x);
+  }
+  function handlePhone(x) {
+    setPhone(x);
+  }
+  function handleLocation(x) {
+    setlocation(x);
+  }
+  function handleAbout(x) {
+    setAbout(x);
+  }
   function handleSectTemplate(x) {
     setSelectedTemplate(x);
   }
   function handleSelectedColor(color) {
     setSelectedColor(color);
-  
   }
   const myResume = {
-    fullName: "Anahita valipour",
-    jobTitle: "Frontend Developer",
-    email: "anahita@example.com",
-    phone: "604 555 0142",
-    location: "Vancouver, BC",
-    aboutMe: "I build web applications with React and JavaScript.",
+    fullName: fullName,
+    jobTitle: jobTitle,
+    email: Email,
+    phone: phone,
+    location: location,
+    aboutMe: about,
     experience: [],
     projects: [
       { title: "Bookstore", description: "A searchable book catalog." },
     ],
     education: "Bachelor’s degree",
-    skills: ["React", "JavaScript", "Html","CSS","Tailwind","Git"],
+    skills: ["React", "JavaScript", "Html", "CSS", "Tailwind", "Git"],
   };
   return (
     <>
@@ -43,161 +69,240 @@ const [showAboutMe, setShowAboutMe] = useState(true);
 
       <main className="min-h-screen bg-blue-50">
         <div className="mx-auto grid max-w-7xl items-start gap-6 p-4 sm:p-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
-          <section className="min-h-80 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="grid max-w-md grid-cols-3 gap-2 sm:gap-3">
-              <TemplateCard
-                image={modernImg}
-                title="Modern"
-                selectedTemplate={selectedTemplate}
-                setSelectedTemplate={handleSectTemplate}
-              />
-              <TemplateCard
-                image={minimalImg}
-                title="Minimal"
-                selectedTemplate={selectedTemplate}
-                setSelectedTemplate={handleSectTemplate}
-              />
-              <TemplateCard
-                image={professionalImg}
-                title="Professional"
-                selectedTemplate={selectedTemplate}
-                setSelectedTemplate={handleSectTemplate}
-              />
+          {/* ===== کارت سفید واحد: تب‌ها + پنل ===== */}
+          <div className="rounded-2xl bg-white shadow-sm">
+            <div
+              role="tablist"
+              className="flex items-center border-b border-gray-200 px-4 sm:px-6"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "content"}
+                onClick={() => setActiveTab("content")}
+                className="-mb-px flex flex-1 cursor-pointer items-center justify-center gap-2 border-b-4 border-transparent py-3 text-sm font-semibold text-gray-500 transition aria-selected:border-blue-600 aria-selected:text-blue-600 sm:text-base"
+              >
+                <svg
+                  className="size-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 3v5h5" />
+                  <path d="M9 13h6M9 17h6" />
+                </svg>
+                Content
+              </button>
+
+              <span className="h-6 w-px bg-gray-300" aria-hidden="true" />
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "design"}
+                onClick={() => setActiveTab("design")}
+                className="-mb-px flex flex-1 cursor-pointer items-center justify-center gap-2 border-b-4 border-transparent py-3 text-sm font-semibold text-gray-500 transition aria-selected:border-blue-600 aria-selected:text-blue-600 sm:text-base"
+              >
+                <svg
+                  className="size-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6h8M16 6h4M4 12h3M11 12h9M4 18h10M18 18h2" />
+                  <circle cx="14" cy="6" r="2" />
+                  <circle cx="9" cy="12" r="2" />
+                  <circle cx="16" cy="18" r="2" />
+                </svg>
+                Design
+              </button>
             </div>
 
-            {/* ===== Theme color ===== */}
-            <div className="mt-6 border-t border-gray-200 pt-4">
-              <h2 className="text-base font-bold text-gray-900">Theme color</h2>
-              <div className="mt-3 flex flex-wrap gap-3 sm:gap-4">
-                <button
-                  type="button"
-                  aria-label="Blue"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2563eb]"
-                  onClick={() => handleSelectedColor("#2563eb")}
-                >
-             
-                </button>
-                <button
-                  type="button"
-                  aria-label="Teal"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#22b8cf]"    onClick={() => handleSelectedColor("#22b8cf")}
-                >
-          
-                </button>
-                <button
-                  type="button"
-                  aria-label="Green"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#15803b]"
-                  onClick={() => handleSelectedColor("#15803b")}
-                >
-      
-                </button>
-                <button
-                  type="button"
-                  aria-label="Purple"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#801574]"
-                  onClick={() => handleSelectedColor("#801574")}
-                >
-                  {selectedColor === "#801574" && <CheckIcon />}
-                </button>
-                <button
-                  type="button"
-                  aria-label="Coral"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4795f]"onClick={() => handleSelectedColor("#f4795f")}
-                >
-                  
-                </button>
-                <button
-                  type="button"
-                  aria-label="Navy"
-                  className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1e3a8a]" onClick={() => handleSelectedColor("#1e3a8a")}
-                >
-           
-                </button>
-              </div>
-            </div>
-
-            {/* ===== Typography ===== */}
-            <div className="mt-6 border-t border-gray-200 pt-4">
-              <h2 className="text-base font-bold text-gray-900">Typography</h2>
-
-              <div className="mt-3 flex flex-col gap-3 text-sm text-gray-800">
-                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3">
-                  <label htmlFor="font-select">Font</label>
-                  <select
-                    id="font-select"
-                    name=""
-                    onChange={(e) => setSelectedFont(e.target.value)}
-                    value={selectedFont}
-                    className="w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:outline-2 focus:outline-blue-500"
-                  >
-                    <option value="Arial">Arial</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Tahoma">Tahoma</option>
-                    <option value="Time new roman">Time new roman</option>
-                  </select>
-                </div>
-
-                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-                  <label htmlFor="font-size">Font size</label>
-                  <input
-                             onChange={(e) => setSelectedFontSize(e.target.value)}
-                    value={selectedFontSize}
-                    id="font-size"
-                    type="range"
-                    min="12"
-                    max="18"
-               
-                    className="w-full cursor-pointer accent-blue-600"
+            {activeTab === "design" && (
+              <section className="min-h-80 p-4 sm:p-6">
+                <div className="grid max-w-md grid-cols-3 gap-2 sm:gap-3">
+                  <TemplateCard
+                    image={modernImg}
+                    title="Modern"
+                    selectedTemplate={selectedTemplate}
+                    setSelectedTemplate={handleSectTemplate}
                   />
-                  <span className="text-end text-gray-700">{selectedFontSize}px</span>
-                </div>
-
-                <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-                  <label htmlFor="line-spacing">Line spacing</label>
-                  <input
-                                          onChange={(e) => setSelectedُSpacing(e.target.value)}
-                    value={selectedSpacing}
-                    id="line-spacing"
-                    type="range"
-                    min="1"
-                    max="2"
-                    step="0.1"
-                    defaultValue="1.5"
-                    className="w-full cursor-pointer accent-blue-600"
+                  <TemplateCard
+                    image={minimalImg}
+                    title="Minimal"
+                    selectedTemplate={selectedTemplate}
+                    setSelectedTemplate={handleSectTemplate}
                   />
-                  <span className="text-end text-gray-700">{selectedSpacing}</span>
+                  <TemplateCard
+                    image={professionalImg}
+                    title="Professional"
+                    selectedTemplate={selectedTemplate}
+                    setSelectedTemplate={handleSectTemplate}
+                  />
                 </div>
-              </div>
-            </div>
 
-            {/* ===== Visible sections ===== */}
-            <div className="mt-6 border-t border-gray-200 pt-4">
-              <h2 className="text-base font-bold text-gray-900">
-                Visible sections
-              </h2>
-              <ul className="mt-2 text-sm text-gray-800">
-                <ToggleRow label="Profile photo"  checked={selectshowProfilePhoto}
-  onChange={(e) => setShowProfilePhoto(e.target.checked)} />
-                <ToggleRow label="Contact details"  checked={showContactDetails}
-  onChange={(e) => setShowContactDetails(e.target.checked)}/>
-                <ToggleRow label="About me"   checked={showAboutMe}
-  onChange={(e) => setShowAboutMe(e.target.checked)}/>
-              </ul>
-            </div>
-          </section>
+                {/* ===== Theme color ===== */}
+                <div className="mt-6 border-t border-gray-200 pt-4">
+                  <h2 className="text-base font-bold text-gray-900">
+                    Theme color
+                  </h2>
+                  <div className="mt-3 flex flex-wrap gap-3 sm:gap-4">
+                    <button
+                      type="button"
+                      aria-label="Blue"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#2563eb]"
+                      onClick={() => handleSelectedColor("#2563eb")}
+                    ></button>
+                    <button
+                      type="button"
+                      aria-label="Teal"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#22b8cf]"
+                      onClick={() => handleSelectedColor("#22b8cf")}
+                    ></button>
+                    <button
+                      type="button"
+                      aria-label="Green"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#15803b]"
+                      onClick={() => handleSelectedColor("#15803b")}
+                    ></button>
+                    <button
+                      type="button"
+                      aria-label="Purple"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#801574]"
+                      onClick={() => handleSelectedColor("#801574")}
+                    >
+                      {selectedColor === "#801574" && <CheckIcon />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Coral"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f4795f]"
+                      onClick={() => handleSelectedColor("#f4795f")}
+                    ></button>
+                    <button
+                      type="button"
+                      aria-label="Navy"
+                      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1e3a8a]"
+                      onClick={() => handleSelectedColor("#1e3a8a")}
+                    ></button>
+                  </div>
+                </div>
+
+                {/* ===== Typography ===== */}
+                <div className="mt-6 border-t border-gray-200 pt-4">
+                  <h2 className="text-base font-bold text-gray-900">
+                    Typography
+                  </h2>
+
+                  <div className="mt-3 flex flex-col gap-3 text-sm text-gray-800">
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3">
+                      <label htmlFor="font-select">Font</label>
+                      <select
+                        id="font-select"
+                        name=""
+                        onChange={(e) => setSelectedFont(e.target.value)}
+                        value={selectedFont}
+                        className="w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:outline-2 focus:outline-blue-500"
+                      >
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="Time new roman">Time new roman</option>
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                      <label htmlFor="font-size">Font size</label>
+                      <input
+                        onChange={(e) => setSelectedFontSize(e.target.value)}
+                        value={selectedFontSize}
+                        id="font-size"
+                        type="range"
+                        min="12"
+                        max="18"
+                        className="w-full cursor-pointer accent-blue-600"
+                      />
+                      <span className="text-end text-gray-700">
+                        {selectedFontSize}px
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
+                      <label htmlFor="line-spacing">Line spacing</label>
+                      <input
+                        onChange={(e) => setSelectedُSpacing(e.target.value)}
+                        value={selectedSpacing}
+                        id="line-spacing"
+                        type="range"
+                        min="1"
+                        max="2"
+                        step="0.1"
+                        defaultValue="1.5"
+                        className="w-full cursor-pointer accent-blue-600"
+                      />
+                      <span className="text-end text-gray-700">
+                        {selectedSpacing}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* ===== Visible sections ===== */}
+                <div className="mt-6 border-t border-gray-200 pt-4">
+                  <h2 className="text-base font-bold text-gray-900">
+                    Visible sections
+                  </h2>
+                  <ul className="mt-2 text-sm text-gray-800">
+                    <ToggleRow
+                      label="Profile photo"
+                      checked={selectshowProfilePhoto}
+                      onChange={(e) => setShowProfilePhoto(e.target.checked)}
+                    />
+                    <ToggleRow
+                      label="Contact details"
+                      checked={showContactDetails}
+                      onChange={(e) => setShowContactDetails(e.target.checked)}
+                    />
+                    <ToggleRow
+                      label="About me"
+                      checked={showAboutMe}
+                      onChange={(e) => setShowAboutMe(e.target.checked)}
+                    />
+                  </ul>
+                </div>
+              </section>
+            )}
+
+            {activeTab === "content" && (
+              <FormInfo fullName={fullName} handleName={handleName}   jobTitle={jobTitle} handleJob={handleJob}
+  email={Email} handleEmail={handleEmail}
+  phone={phone} handlePhone={handlePhone}
+  location={location} handleLocation={handleLocation}
+  about={about} handleAbout={handleAbout} />
+            )}
+          </div>
+
           <section aria-labelledby="preview-title">
             <div className="min-h-112 rounded-sm border-t-6 border-theme bg-white p-4 shadow-lg shadow-blue-900/10 sm:p-8 lg:min-h-160">
               <ResumePreview
                 resume={myResume}
                 selectedTemplate={selectedTemplate}
                 selectedColor={selectedColor}
-                  selectedFont={selectedFont}
-                  selectedFontSize={selectedFontSize}
-                  selectedSpacing={selectedSpacing}
-                  selectshowProfilePhoto={selectshowProfilePhoto}
-                  showContactDetails={showContactDetails}
-showAboutMe={showAboutMe}
+                selectedFont={selectedFont}
+                selectedFontSize={selectedFontSize}
+                selectedSpacing={selectedSpacing}
+                selectshowProfilePhoto={selectshowProfilePhoto}
+                showContactDetails={showContactDetails}
+                showAboutMe={showAboutMe}
               />
               sel
             </div>
@@ -208,7 +313,6 @@ showAboutMe={showAboutMe}
   );
 }
 
-/* Check icon inside the selected color circle */
 function CheckIcon() {
   return (
     <svg
@@ -226,15 +330,17 @@ function CheckIcon() {
   );
 }
 
-/* One row with a label and a toggle switch (visual only) */
-function ToggleRow({ label,checked, onChange  }) {
+function ToggleRow({ label, checked, onChange }) {
   return (
     <li className="border-b border-gray-200 last:border-b-0">
       <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5">
         <span>{label}</span>
-        <input type="checkbox"  className="peer sr-only"  checked={checked}
-  onChange={onChange}
-  defaultChecked={checked === undefined ? true : undefined} />
+        <input
+          type="checkbox"
+          className="peer sr-only"
+          checked={checked}
+          onChange={onChange}
+        />
         <span
           aria-hidden="true"
           className="relative h-6 w-11 shrink-0 rounded-full bg-gray-300 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:bg-blue-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-500 rtl:peer-checked:after:-translate-x-5"
