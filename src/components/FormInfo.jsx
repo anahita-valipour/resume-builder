@@ -6,13 +6,21 @@ function FormInfo({
   phone,
   email,
   about,
+  skill,
   location,
+  skillLevel,
+  editSkill,
+
   handleName,
   handleJob,
   handleEmail,
   handlePhone,
   handleLocation,
   handleAbout,
+  handleSetSkillName,
+  handlesetSkillLevel,
+  handleAddSkill,
+  saveEditSkill,
 }) {
   let count = 0;
   if (fullName) {
@@ -42,7 +50,7 @@ function FormInfo({
           <h2 className="text-base font-bold text-gray-900 sm:text-lg">
             Resume completion
           </h2>
-          <span className="text-xl font-bold text-blue-600 sm:text-2xl">
+          <span className="text-xl font-bold text-blue-600 sm:text-2xl" >
             {Math.floor((count / 6) * 100)}%
           </span>
         </div>
@@ -241,7 +249,39 @@ function FormInfo({
           />
         </label>
       </div>
+<div className="flex flex-col gap-1.5">
+  <span className="text-sm font-medium text-gray-800">Skill</span>
 
+  <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+    <input
+      type="text"
+      aria-label="Skill name"
+      placeholder="e.g. React"
+      value={skill}
+      onChange={(e)=>handleSetSkillName(e.target.value)}
+      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-2 focus:outline-blue-500"
+    />
+    <select
+      aria-label="Skill level"
+      value={skillLevel}
+      onChange={(e)=>handlesetSkillLevel(e.target.value)}
+      className="w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 capitalize focus:outline-2 focus:outline-blue-500"
+    >
+      <option value="beginner">beginner</option>
+      <option value="intermediate">intermediate</option>
+      <option value="advance">advance</option>
+    </select>
+  </div>
+
+
+      <button
+        type="button"
+        onClick={editSkill ? saveEditSkill : handleAddSkill}
+        className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white"
+      >
+        {editSkill ? "Update Skill" : "+ Add Skill"}
+      </button>
+</div>
       <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-gray-800">About me</span>
         <textarea
@@ -254,6 +294,7 @@ function FormInfo({
         <span
           className={` text-sm text-m ${about.length > 270 ? "text-red-500" : "text-gray-400"}`}
         >
+
           {about.length} / 300{" "}
         </span>
       </label>

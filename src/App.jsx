@@ -24,6 +24,11 @@ function App() {
   const [phone, setPhone] = useState("604 555 0142");
   const [location, setlocation] = useState("Vancouver, BC");
   const [about, setAbout] = useState("Vancouver, BC");
+  const[skills,setSkils]=useState([])
+  const[skillName,setSkillName]=useState("")
+  const[skillLevel,setSkillLevel]=useState("beginner")
+const[editSkill,setEditSkill]=useState('')
+
   function handleName(x) {
     setFullName(x);
   }
@@ -49,6 +54,12 @@ function App() {
   function handleSelectedColor(color) {
     setSelectedColor(color);
   }
+  function handleSetSkillName(x){
+    setSkillName(x)
+  }
+  function handlesetSkillLevel(x){
+    setSkillLevel(x)
+  }
   const myResume = {
     fullName: fullName,
     jobTitle: jobTitle,
@@ -61,8 +72,50 @@ function App() {
       { title: "Bookstore", description: "A searchable book catalog." },
     ],
     education: "Bachelor’s degree",
-    skills: ["React", "JavaScript", "Html", "CSS", "Tailwind", "Git"],
+    skills: skills
   };
+    function handleAddSkill(){
+const newSkill={
+  name:skillName,
+  level:skillLevel,
+  id:Date.now()
+}
+// const updateSkils=((prev)=>[...prev,newSkill])
+// setSkils(updateSkils)
+setSkils([newSkill,...myResume.skills])
+setSkillName('')
+  }
+function handleEditSkill(id){
+  const updateSkill=skills.find((skil)=>skil.id===id)
+  if(updateSkill){
+
+    setEditSkill(id)
+   
+    setSkillName(updateSkill.name)
+  }
+}
+function saveEditSkill(){
+  const updateSkill=skills.map((skill)=>skill.id===editSkill
+?{...skill,name:skillName}
+:skill
+   
+);
+setSkils(updateSkill)
+setEditSkill('')
+setSkillName('')
+}
+
+
+function deletSkill(id) {
+  const updatedSkills = skills.filter((skill) =>
+    skill.id !== id
+  
+  );
+
+  setSkils(updatedSkills);
+
+}
+
   return (
     <>
       <Header onHandeleSelectedTemplate={handleSectTemplate} />
@@ -287,7 +340,14 @@ function App() {
   email={Email} handleEmail={handleEmail}
   phone={phone} handlePhone={handlePhone}
   location={location} handleLocation={handleLocation}
-  about={about} handleAbout={handleAbout} />
+  about={about} handleAbout={handleAbout} 
+    skill={skillName} handleSetSkillName={handleSetSkillName}
+          skillLevel={skillLevel}                    handlesetSkillLevel={handlesetSkillLevel}
+          handleAddSkill={handleAddSkill}
+          editSkill={editSkill}
+          saveEditSkill={saveEditSkill}
+ />
+
             )}
           </div>
 
@@ -303,8 +363,11 @@ function App() {
                 selectshowProfilePhoto={selectshowProfilePhoto}
                 showContactDetails={showContactDetails}
                 showAboutMe={showAboutMe}
+    handleEditSkill={handleEditSkill}
+
+  handeleDeletSkill={deletSkill}
               />
-              sel
+        
             </div>
           </section>
         </div>
