@@ -1,14 +1,29 @@
-import { useState } from "react";
-import minimalImg from "../public/images/minimal.png";
-import modernImg from "../public/images/modern.png";
-import professionalImg from "../public/images/professional.png";
+import { useEffect, useState } from "react";
+
 import "./App.css";
 import Header from "./components/Header";
 import TemplateCard from "./components/TemplateCard";
 import ResumePreview from "./components/ResumePreview";
 import FormInfo from "./components/FormInfo";
 
+import minimalImg from "../public/images/minimal.png";
+import modernImg from "../public/images/modern.png";
+import professionalImg from "../public/images/professional.png";
+// Keep the original key so existing resumes remain accessible.
+const STORAGE_KEY = "resuome-data";
+
 function App() {
+  // Load the saved resume when the app opens.
+  const [savedResume] = useState(() => {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return JSON.parse(data) ?? {};
+    } catch (error) {
+      console.error("Could not load resume", error);
+      return {};
+    }
+  });
+
   const [selectedTemplate, setSelectedTemplate] = useState("Modern");
   const [selectedColor, setSelectedColor] = useState("#2563eb");
   const [selectedFont, setSelectedFont] = useState("Arial");
@@ -18,19 +33,34 @@ function App() {
   const [showContactDetails, setShowContactDetails] = useState(true);
   const [showAboutMe, setShowAboutMe] = useState(true);
   const [activeTab, setActiveTab] = useState("content");
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   // ===== Personal Information =====
+  const [fullName, setFullName] = useState(
+    savedResume.fullName ?? "Anahita Valipour"
+  );
 
-  const [fullName, setFullName] = useState("Anahita Valipour");
-  const [jobTitle, setJobTitle] = useState("Frontend Developer");
-  const [Email, SetEmail] = useState("anahita@example.com");
-  const [phone, setPhone] = useState("604 555 0142");
-  const [location, setlocation] = useState("Vancouver, BC");
-  const [about, setAbout] = useState("Vancouver, BC");
+  const [jobTitle, setJobTitle] = useState(
+    savedResume.jobTitle ?? "Frontend Developer"
+  );
+  const [Email, SetEmail] = useState(
+    savedResume.email ?? "anahita@example.com"
+  );
+  const [phone, setPhone] = useState(
+    savedResume.phone ?? "604 555 0142"
+  );
+  const [location, setlocation] = useState(
+    savedResume.location ?? "Vancouver, BC"
+  );
+  const [about, setAbout] = useState(
+    savedResume.aboutMe ?? "Vancouver, BC"
+  );
 
   // ===== Skills =====
 
-  const [skills, setSkils] = useState([]);
+  const [skills, setSkils] = useState(
+    Array.isArray(savedResume.skills) ? savedResume.skills : []
+  );
   const [skillName, setSkillName] = useState("");
   const [skillLevel, setSkillLevel] = useState("beginner");
   const [editSkill, setEditSkill] = useState("");
@@ -45,7 +75,9 @@ function App() {
     isCarrent: false,
   });
 
-  const [experiences, setExperiences] = useState([]);
+  const [experiences, setExperiences] = useState(
+    Array.isArray(savedResume.experience) ? savedResume.experience : []
+  );
   const [editExperience, setEditExperience] = useState(null);
 
   function handleName(x) {
@@ -91,15 +123,25 @@ function App() {
   // ===== Resume Data =====
 
   const myResume = {
-    fullName: fullName,
-    jobTitle: jobTitle,
+    fullName,
+    jobTitle,
     email: Email,
-    phone: phone,
-    location: location,
+    phone,
+    location,
     aboutMe: about,
     experience: experiences,
-    skills: skills,
+    skills,
   };
+
+  const resumeText = JSON.stringify(myResume);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, resumeText);
+    } catch (error) {
+      console.error("Could not save resume", error);
+    }
+  }, [resumeText]);
 
   // ===== Experience Validation =====
 
@@ -107,7 +149,7 @@ function App() {
     experience.jobTitle.trim() &&
     experience.compony.trim() &&
     experience.startDate &&
-    (experience.isCarrent || experience.endDate)
+    (experience.isCarrent || experience.endDate),
   );
 
   // ===== Reset Experience =====
@@ -139,10 +181,7 @@ function App() {
       id: Date.now(),
     };
 
-    setExperiences((prev) => [
-      newExperience,
-      ...prev,
-    ]);
+    setExperiences((prev) => [newExperience, ...prev]);
 
     resetExperience();
   }
@@ -150,9 +189,7 @@ function App() {
   // ===== Edit Experience =====
 
   function handleEditExperience(id) {
-    const selectedExperience = experiences.find(
-      (item) => item.id === id
-    );
+    const selectedExperience = experiences.find((item) => item.id === id);
 
     if (!selectedExperience) return;
 
@@ -186,10 +223,8 @@ function App() {
 
     setExperiences((prev) =>
       prev.map((item) =>
-        item.id === editExperience
-          ? updatedExperience
-          : item
-      )
+        item.id === editExperience ? updatedExperience : item,
+      ),
     );
 
     resetExperience();
@@ -198,9 +233,7 @@ function App() {
   // ===== Delete Experience =====
 
   function handleDeleteExperience(id) {
-    setExperiences((prev) =>
-      prev.filter((item) => item.id !== id)
-    );
+    setExperiences((prev) => prev.filter((item) => item.id !== id));
 
     if (editExperience === id) {
       resetExperience();
@@ -226,11 +259,10 @@ function App() {
   // ===== Edit Skill =====
 
   function handleEditSkill(id) {
-    const updateSkill = skills.find(
-      (skill) => skill.id === id
-    );
+    const updateSkill = skills.find((skill) => skill.id === id);
 
     if (updateSkill) {
+      setActiveTab("content");
       setEditSkill(id);
       setSkillName(updateSkill.name);
       setSkillLevel(updateSkill.level);
@@ -249,7 +281,7 @@ function App() {
             name: skillName.trim(),
             level: skillLevel,
           }
-        : skill
+        : skill,
     );
 
     setSkils(updateSkill);
@@ -261,9 +293,7 @@ function App() {
   // ===== Delete Skill =====
 
   function deletSkill(id) {
-    const updatedSkills = skills.filter(
-      (skill) => skill.id !== id
-    );
+    const updatedSkills = skills.filter((skill) => skill.id !== id);
 
     setSkils(updatedSkills);
 
@@ -273,13 +303,23 @@ function App() {
     }
   }
 
+  useEffect(() => {
+    if (fullName === "" && jobTitle === "") {
+      document.title = "resumeBuilder";
+    } else {
+      document.title = `${fullName}-${jobTitle}`;
+    }
+  }, [fullName, jobTitle]);
   return (
     <>
-      <Header onHandeleSelectedTemplate={handleSectTemplate} />
+      <Header
+        onHandeleSelectedTemplate={handleSectTemplate}
+        isPreviewOpen={isPreviewOpen}
+        handleSetIsPreviewOpen={() => setIsPreviewOpen(true)}
+      />
 
       <main className="min-h-screen bg-blue-50">
         <div className="mx-auto grid max-w-7xl items-start gap-6 p-4 sm:p-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
-
           {/* ===== Tabs ===== */}
 
           <div className="rounded-2xl bg-white shadow-sm">
@@ -308,14 +348,10 @@ function App() {
                   <path d="M14 3v5h5" />
                   <path d="M9 13h6M9 17h6" />
                 </svg>
-
                 Content
               </button>
 
-              <span
-                className="h-6 w-px bg-gray-300"
-                aria-hidden="true"
-              />
+              <span className="h-6 w-px bg-gray-300" aria-hidden="true" />
 
               <button
                 type="button"
@@ -339,7 +375,6 @@ function App() {
                   <circle cx="9" cy="12" r="2" />
                   <circle cx="16" cy="18" r="2" />
                 </svg>
-
                 Design
               </button>
             </div>
@@ -348,7 +383,6 @@ function App() {
 
             {activeTab === "design" && (
               <section className="min-h-80 p-4 sm:p-6">
-
                 <div className="grid max-w-md grid-cols-3 gap-2 sm:gap-3">
                   <TemplateCard
                     image={modernImg}
@@ -434,33 +468,24 @@ function App() {
                   </h2>
 
                   <div className="mt-3 flex flex-col gap-3 text-sm text-gray-800">
-
                     <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3">
-                      <label htmlFor="font-select">
-                        Font
-                      </label>
+                      <label htmlFor="font-select">Font</label>
 
                       <select
                         id="font-select"
                         value={selectedFont}
-                        onChange={(e) =>
-                          setSelectedFont(e.target.value)
-                        }
+                        onChange={(e) => setSelectedFont(e.target.value)}
                         className="w-full rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:outline-2 focus:outline-blue-500"
                       >
                         <option value="Arial">Arial</option>
                         <option value="Georgia">Georgia</option>
                         <option value="Tahoma">Tahoma</option>
-                        <option value="Time new roman">
-                          Time new roman
-                        </option>
+                        <option value="Times New Roman">Times New Roman</option>
                       </select>
                     </div>
 
                     <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-                      <label htmlFor="font-size">
-                        Font size
-                      </label>
+                      <label htmlFor="font-size">Font size</label>
 
                       <input
                         id="font-size"
@@ -468,9 +493,7 @@ function App() {
                         min="12"
                         max="18"
                         value={selectedFontSize}
-                        onChange={(e) =>
-                          setSelectedFontSize(e.target.value)
-                        }
+                        onChange={(e) => setSelectedFontSize(e.target.value)}
                         className="w-full cursor-pointer accent-blue-600"
                       />
 
@@ -480,9 +503,7 @@ function App() {
                     </div>
 
                     <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.5rem] items-center gap-3">
-                      <label htmlFor="line-spacing">
-                        Line spacing
-                      </label>
+                      <label htmlFor="line-spacing">Line spacing</label>
 
                       <input
                         id="line-spacing"
@@ -491,9 +512,7 @@ function App() {
                         max="2"
                         step="0.1"
                         value={selectedSpacing}
-                        onChange={(e) =>
-                          setSelectedSpacing(e.target.value)
-                        }
+                        onChange={(e) => setSelectedSpacing(e.target.value)}
                         className="w-full cursor-pointer accent-blue-600"
                       />
 
@@ -515,25 +534,19 @@ function App() {
                     <ToggleRow
                       label="Profile photo"
                       checked={selectshowProfilePhoto}
-                      onChange={(e) =>
-                        setShowProfilePhoto(e.target.checked)
-                      }
+                      onChange={(e) => setShowProfilePhoto(e.target.checked)}
                     />
 
                     <ToggleRow
                       label="Contact details"
                       checked={showContactDetails}
-                      onChange={(e) =>
-                        setShowContactDetails(e.target.checked)
-                      }
+                      onChange={(e) => setShowContactDetails(e.target.checked)}
                     />
 
                     <ToggleRow
                       label="About me"
                       checked={showAboutMe}
-                      onChange={(e) =>
-                        setShowAboutMe(e.target.checked)
-                      }
+                      onChange={(e) => setShowAboutMe(e.target.checked)}
                     />
                   </ul>
                 </div>
@@ -577,25 +590,34 @@ function App() {
 
           {/* ===== Resume Preview ===== */}
 
-          <section aria-labelledby="preview-title">
-            <div className="min-h-112 rounded-sm border-t-6 border-theme bg-white p-4 shadow-lg shadow-blue-900/10 sm:p-8 lg:min-h-160">
-              <ResumePreview
-                resume={myResume}
-                selectedTemplate={selectedTemplate}
-                selectedColor={selectedColor}
-                selectedFont={selectedFont}
-                selectedFontSize={selectedFontSize}
-                selectedSpacing={selectedSpacing}
-                selectshowProfilePhoto={selectshowProfilePhoto}
-                showContactDetails={showContactDetails}
-                showAboutMe={showAboutMe}
-                handleEditSkill={handleEditSkill}
-                handeleDeletSkill={deletSkill}
-                handleEditExperience={handleEditExperience}
-                handleDeleteExperience={handleDeleteExperience}
-              />
-            </div>
-          </section>
+          <div
+            className={
+              isPreviewOpen ? "fixed inset-0 z-50 bg-gray-200 p-8" : ""
+            }
+          >
+            <section aria-labelledby="preview-title">
+              <div className="min-h-112 rounded-sm border-t-6 border-theme bg-white p-4 shadow-lg shadow-blue-900/10 sm:p-8 lg:min-h-160">
+                <ResumePreview
+                  resume={myResume}
+                  selectedTemplate={selectedTemplate}
+                  selectedColor={selectedColor}
+                  selectedFont={selectedFont}
+                  selectedFontSize={selectedFontSize}
+                  selectedSpacing={selectedSpacing}
+                  selectshowProfilePhoto={selectshowProfilePhoto}
+                  showContactDetails={showContactDetails}
+                  showAboutMe={showAboutMe}
+                  handleEditSkill={handleEditSkill}
+                  handeleDeletSkill={deletSkill}
+                  handleEditExperience={handleEditExperience}
+                  handleDeleteExperience={handleDeleteExperience}
+                  handleSetIsPreviewOpen={() =>
+                    setIsPreviewOpen((prev) => !prev)
+                  }
+                />
+              </div>
+            </section>
+          </div>
         </div>
       </main>
     </>
