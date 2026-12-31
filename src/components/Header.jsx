@@ -1,7 +1,7 @@
 
 import React from "react";
 
-function Header({ onHandeleSelectedTemplate }) {
+function Header({ onHandeleSelectedTemplate ,handleSetIsPreviewOpen}) {
   return (
     <header className="flex h-14 items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 sm:h-16 sm:px-6">
 
@@ -57,6 +57,7 @@ function Header({ onHandeleSelectedTemplate }) {
 
         <button
           type="button"
+          onClick={handleSetIsPreviewOpen}
           aria-label="Preview"
           className="flex size-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-800 text-sm font-semibold text-gray-900 transition hover:bg-gray-100 sm:size-auto sm:px-4 sm:py-2"
         >

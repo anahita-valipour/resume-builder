@@ -37,29 +37,25 @@ function App() {
 
   // ===== Personal Information =====
   const [fullName, setFullName] = useState(
-    savedResume.fullName ?? "Anahita Valipour"
+    savedResume.fullName ?? "Anahita Valipour",
   );
 
   const [jobTitle, setJobTitle] = useState(
-    savedResume.jobTitle ?? "Frontend Developer"
+    savedResume.jobTitle ?? "Frontend Developer",
   );
   const [Email, SetEmail] = useState(
-    savedResume.email ?? "anahita@example.com"
+    savedResume.email ?? "anahita@example.com",
   );
-  const [phone, setPhone] = useState(
-    savedResume.phone ?? "604 555 0142"
-  );
+  const [phone, setPhone] = useState(savedResume.phone ?? "604 555 0142");
   const [location, setlocation] = useState(
-    savedResume.location ?? "Vancouver, BC"
+    savedResume.location ?? "Vancouver, BC",
   );
-  const [about, setAbout] = useState(
-    savedResume.aboutMe ?? "Vancouver, BC"
-  );
+  const [about, setAbout] = useState(savedResume.aboutMe ?? "Vancouver, BC");
 
   // ===== Skills =====
 
   const [skills, setSkils] = useState(
-    Array.isArray(savedResume.skills) ? savedResume.skills : []
+    Array.isArray(savedResume.skills) ? savedResume.skills : [],
   );
   const [skillName, setSkillName] = useState("");
   const [skillLevel, setSkillLevel] = useState("beginner");
@@ -76,7 +72,7 @@ function App() {
   });
 
   const [experiences, setExperiences] = useState(
-    Array.isArray(savedResume.experience) ? savedResume.experience : []
+    Array.isArray(savedResume.experience) ? savedResume.experience : [],
   );
   const [editExperience, setEditExperience] = useState(null);
 
@@ -254,6 +250,7 @@ function App() {
     setSkils((prev) => [newSkill, ...prev]);
 
     setSkillName("");
+    setShowSucess(true);
   }
 
   // ===== Edit Skill =====
@@ -269,6 +266,32 @@ function App() {
     }
   }
 
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        if (editSkill !== "") {
+          setSkillName("");
+          setEditSkill("");
+          setSkillLevel("beginner");
+        }
+        if (editExperience !== null) {
+          setExperience({
+            jobTitle: "",
+            compony: "",
+            startDate: "",
+            endDate: "",
+            isCarrent: false,
+          });
+          setEditExperience(null)
+        }
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [editSkill, editExperience]);
   // ===== Save Edit Skill =====
 
   function saveEditSkill() {
@@ -288,6 +311,7 @@ function App() {
 
     setEditSkill("");
     setSkillName("");
+    setShowSucess(true);
   }
 
   // ===== Delete Skill =====
@@ -302,7 +326,16 @@ function App() {
       setSkillName("");
     }
   }
-
+  const [showSucess, setShowSucess] = useState(false);
+  useEffect(() => {
+    if (showSucess === false) return;
+    const timerId = setTimeout(() => {
+      setShowSucess(false);
+    }, 3000);
+    return () => {
+      clearTimeout(timerId);
+    };
+  }, [skills, showSucess]);
   useEffect(() => {
     if (fullName === "" && jobTitle === "") {
       document.title = "resumeBuilder";
@@ -554,7 +587,11 @@ function App() {
             )}
 
             {/* ===== Content ===== */}
-
+            {showSucess && (
+              <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700 shadow-sm">
+                Skill saved successfully!
+              </div>
+            )}
             {activeTab === "content" && (
               <FormInfo
                 fullName={fullName}
@@ -598,6 +635,7 @@ function App() {
             <section aria-labelledby="preview-title">
               <div className="min-h-112 rounded-sm border-t-6 border-theme bg-white p-4 shadow-lg shadow-blue-900/10 sm:p-8 lg:min-h-160">
                 <ResumePreview
+                isPreviewOpen={isPreviewOpen}
                   resume={myResume}
                   selectedTemplate={selectedTemplate}
                   selectedColor={selectedColor}
